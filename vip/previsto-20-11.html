@@ -278,15 +278,43 @@ body.selecionando .zap{display:none}
 <script>
 var NUM='5551984509505';
 function legDe(linha){var p=linha.querySelector('.leg').cloneNode(true);var h=p.querySelector('.hora');if(h)p.removeChild(h);return p.textContent.trim()}
+/* 30/11 Gabi: NUNCA mandar link/texto; só a FOTO. Fotos são preparadas antes (ao encostar o dedo) para o celular deixar compartilhar. */
+var _cacheF={};
+function arquivo(s,i){if(!_cacheF[s]){_cacheF[s]=fetch(s).then(function(r){return r.blob()}).then(function(bl){var mp=/\.mp4$/.test(s);return new File([bl],'gabela-'+(i+1)+(mp?'.mp4':'.jpg'),{type:bl.type||(mp?'video/mp4':'image/jpeg')})});_cacheF[s].catch(function(){delete _cacheF[s]})}return _cacheF[s]}
+function preparar(srcs){srcs.forEach(function(s,i){arquivo(s,i)})}
+document.addEventListener('pointerdown',function(e){var b=e.target.closest&&e.target.closest('.enc');if(b){var l=b.closest('.linha');var ls=document.querySelectorAll('.linha.marcada');var arr=(ls.length?[].slice.call(ls):[l]).map(function(x){var e2=x&&x.querySelector('.enc');return e2&&e2.dataset.f}).filter(Boolean);preparar(arr)}},true);
+function emApp(){var u=navigator.userAgent||'';return /Instagram|FBAN|FBAV|FB_IAB|Line\/|; wv\)/i.test(u)}
+function painelFoto(files){
+  var p=document.getElementById('pfoto');if(p)p.remove();
+  p=document.createElement('div');p.id='pfoto';
+  p.style.cssText='position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center';
+  var and=/Android/i.test(navigator.userAgent||'');
+  var url=location.href.replace(/^https?:\/\//,'');
+  var h='<div style="background:#fff;color:#111B21;border-radius:18px 18px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));width:100%;max-width:560px;font:600 18px/1.4 system-ui,sans-serif;text-align:center">';
+  if(files){
+    h+='<div style="font-size:20px;font-weight:800;margin-bottom:12px">A foto está pronta 📸</div><button type="button" id="pfok" style="width:100%;min-height:56px;border:0;border-radius:999px;background:#1FA855;color:#fff;font:800 19px system-ui,sans-serif">➦ Mandar a foto</button>';
+  }else{
+    h+='<div style="font-size:20px;font-weight:800;margin-bottom:8px">Para mandar a foto 📸</div><div style="margin-bottom:14px">Este aplicativo não deixa mandar fotos. Abra o grupo no navegador do celular e toque de novo na setinha.</div>';
+    if(and)h+='<a href="intent://'+url+'#Intent;scheme=https;package=com.android.chrome;end" style="display:block;min-height:56px;line-height:56px;border-radius:999px;background:#1FA855;color:#fff;text-decoration:none;font-weight:800;font-size:19px">Abrir no Chrome</a>';
+    else h+='<div style="font-weight:800">Toque nos 3 pontinhos ⋯ e escolha "Abrir no navegador".</div>';
+  }
+  h+='<button type="button" id="pfx" style="margin-top:12px;background:none;border:0;color:#667781;font:700 17px system-ui,sans-serif;padding:8px">Fechar</button></div>';
+  p.innerHTML=h;document.body.appendChild(p);
+  p.addEventListener('click',function(e){if(e.target===p)p.remove()});
+  document.getElementById('pfx').addEventListener('click',function(){p.remove()});
+  if(files)document.getElementById('pfok').addEventListener('click',function(){navigator.share({files:files}).then(function(){p.remove()},function(e){if(e&&e.name==='AbortError')p.remove()})});
+}
+async function enviarFotos(srcs){
+  if(emApp()||!navigator.canShare){painelFoto(null);return false}
+  var files;
+  try{files=await Promise.all(srcs.map(function(s,i){return arquivo(s,i)}))}catch(e){painelFoto(null);return false}
+  if(!navigator.canShare({files:files})){painelFoto(null);return false}
+  try{await navigator.share({files:files});return true}
+  catch(e){if(e&&e.name==='AbortError')return false;painelFoto(files);return false}
+}
 async function enviar(linhas){
-  var legs=linhas.map(legDe);var srcs=linhas.map(function(l){return l.querySelector('.enc').dataset.f});
-  var txt='Oi Gabela! Quero '+(linhas.length>1?'estas peças:\n\n':'esta peça:\n')+legs.map(function(l,i){return (linhas.length>1?(i+1)+') ':'')+l}).join('\n\n');
-  try{
-    var files=await Promise.all(srcs.map(async function(s,i){var r=await fetch(s);var bl=await r.blob();return new File([bl],'gabela-'+(i+1)+'.jpg',{type:bl.type||'image/jpeg'})}));
-    if(navigator.canShare&&navigator.canShare({files:files})){await navigator.share({files:files});return true}
-  }catch(e){if(e&&e.name==='AbortError')return false}
-  var links=srcs.map(function(s){return new URL(s,location.href).href}).join('\n');
-  window.open('https://wa.me/'+NUM+'?text='+encodeURIComponent(links),'_blank');return true;
+  var srcs=linhas.map(function(l){return l.querySelector('.enc').dataset.f});
+  return enviarFotos(srcs);
 }
 document.querySelectorAll('.enc').forEach(function(b){b.addEventListener('click',function(){
   b.classList.add('ok');setTimeout(function(){b.classList.remove('ok')},1500);enviar([b.closest('.linha')]);
