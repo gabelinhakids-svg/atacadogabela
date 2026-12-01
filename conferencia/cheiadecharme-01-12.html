@@ -60,8 +60,8 @@ button{font:inherit;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:t
 <div class="wrap">
 <header>
 <h1>Fornecedor: Cheia de Charme</h1>
-<p class="total">chega hoje, terça 01/12 · 96 vestidos viscolycra</p>
-<p>7 modelos · 6 de cada cor</p>
+<p class="total">chega hoje, terça 01/12 · 186 vestidos viscolycra</p>
+<p>12 modelos · nº 1 a 7: 6 de cada cor · nº 8, 10, 11 e 12: 78 no total, contar quantos de cada</p>
 </header>
 <div id="lista" style="display:flex;flex-direction:column;gap:22px"></div>
 <div class="envia">
@@ -75,9 +75,14 @@ var PECAS=[
  {nome:"Vestido longo plus manga curta decote V com cintura franzida viscolycra",qtd:18,det:"",tam:"Tamanho plus size",cores:"",valor:"69,90",fotos:["img/cheiadecharme-01-12-4-a.jpg", "img/cheiadecharme-01-12-4-b.jpg", "img/cheiadecharme-01-12-4-c.jpg"]},
  {nome:"Vestido longo plus regata com decote V torcido viscolycra",qtd:6,det:"",tam:"Tamanho plus size",cores:"",valor:"69,90",fotos:["img/cheiadecharme-01-12-5-a.jpg"]},
  {nome:"Vestido longo plus transpassado com fenda viscolycra",qtd:12,det:"",tam:"Tamanho plus size",cores:"",valor:"69,90",fotos:["img/cheiadecharme-01-12-6-a.jpg", "img/cheiadecharme-01-12-6-b.jpg"]},
- {nome:"Vestido longo plus manga curta com recorte assimétrico viscolycra",qtd:18,det:"",tam:"Tamanho plus size",cores:"",valor:"69,90",fotos:["img/cheiadecharme-01-12-7-a.jpg", "img/cheiadecharme-01-12-7-b.jpg", "img/cheiadecharme-01-12-7-c.jpg"]}
+ {nome:"Vestido longo plus manga curta com recorte assimétrico viscolycra",qtd:18,det:"",tam:"Tamanho plus size",cores:"",valor:"69,90",fotos:["img/cheiadecharme-01-12-7-a.jpg", "img/cheiadecharme-01-12-7-b.jpg", "img/cheiadecharme-01-12-7-c.jpg"]},
+ {nome:"Vestido longo frente única com gota no decote e fenda viscolycra",qtd:null,det:"",tam:"Tam único veste M e G",cores:"",valor:"69,90",fotos:["img/cheiadecharme-01-12-8-a.jpg"]},
+ {nome:"Vestido longo ombro a ombro com barra de babado viscolycra",qtd:12,det:"",tam:"Tam único veste M e G",cores:"",valor:"69,90",fotos:["img/cheiadecharme-01-12-9-a.jpg", "img/cheiadecharme-01-12-9-b.jpg"]},
+ {nome:"Vestido longo alça larga com cintura franzida e fenda viscolycra",qtd:null,det:"",tam:"Tam único veste M e G",cores:"",valor:"69,90",fotos:["img/cheiadecharme-01-12-10-a.jpg"]},
+ {nome:"Vestido longo regata com barra de babado viscolycra",qtd:null,det:"",tam:"Tam único veste M e G",cores:"",valor:"69,90",fotos:["img/cheiadecharme-01-12-11-a.jpg"]},
+ {nome:"Vestido longo manga curta decote V com barra de babado viscolycra",qtd:null,det:"",tam:"Tam único veste M e G",cores:"",valor:"69,90",fotos:["img/cheiadecharme-01-12-12-a.jpg"]}
 ];
-var TOTAL=PECAS.reduce(function(t,p){return t+(p.qtd||0)},0)||96;
+var TOTAL=186;
 function fmt(n){return n.toFixed(2).replace('.',',')}
 function num(v){var n=parseFloat(String(v||'').replace(/\s|\$|R/g,'').replace(/\./g,'').replace(',','.'));return isNaN(n)?null:n}
 function valorDe(p,i){return num(p.valor)}
@@ -119,7 +124,7 @@ var eb=a.querySelector('.edb'),ed2=a.querySelector('.edd'),ta=ed2.querySelector(
  pd();pintar();L.appendChild(a);
  var c=a.querySelector('.car'),cn=a.querySelector('.cnt');if(c&&cn)c.addEventListener('scroll',function(){cn.textContent=(Math.round(c.scrollLeft/c.clientWidth)+1)+'/'+c.children.length;var r=a.querySelector('.rola');if(r)r.style.display='none'},{passive:true});
 });
-function listaValores(){var t='Cheia de Charme (chegada 01/12) – 96 vestidos',c=[],fl=[],al=[];PECAS.forEach(function(p,i){var n=valorDe(p,i);var k2='conf-cheiadecharme-01-12-'+i,st=ler(k2),dt=ler('det-cheiadecharme-01-12-'+i);if(dt)al.push((i+1)+') '+p.nome+': '+dt);if(temF(st))fl.push((i+1)+') '+p.nome+': faltaram '+(parseInt(ler('conf-cheiadecharme-01-12-'+i+'-n')||'0',10)||0)+(p.qtd?' de '+p.qtd:''));if(temOk(st))c.push((i+1)+') '+p.nome+' ('+(p.tam||'tamanho único')+')'+(temF(st)&&p.qtd?' – chegaram '+Math.max(0,p.qtd-(parseInt(ler(k2+'-n')||'0',10)||0))+' de '+p.qtd:'')+(n==null?'':' $'+fmt(n)))});
+function listaValores(){var t='Cheia de Charme (chegada 01/12) – 186 vestidos',c=[],fl=[],al=[];PECAS.forEach(function(p,i){var n=valorDe(p,i);var k2='conf-cheiadecharme-01-12-'+i,st=ler(k2),dt=ler('det-cheiadecharme-01-12-'+i);if(dt)al.push((i+1)+') '+p.nome+': '+dt);if(temF(st))fl.push((i+1)+') '+p.nome+': faltaram '+(parseInt(ler('conf-cheiadecharme-01-12-'+i+'-n')||'0',10)||0)+(p.qtd?' de '+p.qtd:''));if(temOk(st))c.push((i+1)+') '+p.nome+' ('+(p.tam||'tamanho único')+')'+(temF(st)&&p.qtd?' – chegaram '+Math.max(0,p.qtd-(parseInt(ler(k2+'-n')||'0',10)||0))+' de '+p.qtd:'')+(n==null?'':' $'+fmt(n)))});
  t+='\n\n✅ OK, colocar no catálogo:'+(c.length?'\n'+c.join('\n'):' nenhuma');t+='\n\n❌ Faltou:'+(fl.length?'\n'+fl.join('\n'):' nada');if(al.length)t+='\n\n✏️ Alterações:\n'+al.join('\n');return t}
 document.getElementById('envWa').onclick=function(){location.href='https://wa.me/?text='+encodeURIComponent(listaValores())};
 document.getElementById('envCp').onclick=function(){var b=this,t=listaValores();function ok(){b.textContent='Copiado ✓';setTimeout(function(){b.textContent='Copiar lista'},2000)}
