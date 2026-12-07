@@ -63,7 +63,7 @@ button{font:inherit;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:t
 <p>Vestidos longos, curtos e mídi + conjunto</p>
 <p class="total">chega terça 08/12 · <span id="tot"></span></p>
 </header>
-<div class="resumo">Nota: 206 peças (164 longos + 42 curtos/mídi). Aqui estão 200: falta confirmar 1 modelo curto (6 peças). Onde diz "verificar", conferir no fardo e anotar no ✏️.</div>
+<div class="resumo">Total pago na nota: 206 peças (164 longos + 42 curtos/mídi). A peça nº 19 (6 peças) veio sem foto: ver no fardo qual é e anotar no ✏️. Onde diz "verificar", conferir no fardo e anotar no ✏️.</div>
 <div id="lista" style="display:flex;flex-direction:column;gap:22px"></div>
 <div class="envia">
 <button type="button" class="wa" id="envWa">📤 Enviar lista pelo WhatsApp</button><button type="button" id="envCp">Copiar lista</button></div>
@@ -87,7 +87,8 @@ var PECAS=[
  {"nome": "Vestido mídi com nó no busto e barra de babado", "qtd": 6, "det": "", "tam": "verificar tamanho", "cores": "vermelho", "valor": "59,90", "fotos": ["img/cheiadecharme-08-12-31.jpg"]},
  {"nome": "Vestido mídi estampado manga curta", "qtd": 6, "det": "", "tam": "verificar tamanho", "cores": "estampa da foto", "valor": "59,90", "fotos": ["img/cheiadecharme-08-12-32.jpg"]},
  {"nome": "Vestido mídi manga curta com cordão e bolsos", "qtd": 6, "det": "", "tam": "verificar tamanho", "cores": "vinho", "valor": "59,90", "fotos": ["img/cheiadecharme-08-12-33.jpg"]},
- {"nome": "Vestido curto estampado com tiras nas costas", "qtd": 12, "det": "2 estampas, 6 de cada", "tam": "verificar tamanho", "cores": "terracota e verde", "valor": "59,90", "fotos": ["img/cheiadecharme-08-12-34.jpg", "img/cheiadecharme-08-12-35.jpg"]}
+ {"nome": "Vestido curto estampado com tiras nas costas", "qtd": 12, "det": "2 estampas, 6 de cada", "tam": "verificar tamanho", "cores": "terracota e verde", "valor": "59,90", "fotos": ["img/cheiadecharme-08-12-34.jpg", "img/cheiadecharme-08-12-35.jpg"]},
+ {"nome": "Peça sem foto (provavelmente vestido curto)", "qtd": 6, "det": "paga na nota, modelo não identificado: anotar no ✏️ qual peça é", "tam": "verificar tamanho", "cores": "verificar cores", "valor": "59,90", "fotos": []}
 ];
 var TOTAL=PECAS.reduce(function(t,p){return t+p.qtd},0);
 function fmt(n){return n.toFixed(2).replace('.',',')}
