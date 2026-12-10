@@ -1,0 +1,49 @@
+<!-- conferencia/duraveste-11-12.html — gerado 2026-12-10 -->
+<!doctype html><html lang="pt-br"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conferência Duraveste 11/12</title>
+<style>
+body{font-family:system-ui,-apple-system,Roboto,sans-serif;margin:0;background:#fafafa;color:#222}
+.top{background:#e91e63;color:#fff;padding:14px 16px}.top h1{margin:0 0 4px;font-size:26px}.top p{margin:0;font-size:17px}
+.peca{background:#fff;margin:12px;border-radius:12px;overflow:hidden;box-shadow:0 1px 4px #0002}
+.faixa{background:#f8bbd0;font-weight:800;font-size:22px;padding:12px 14px}
+.fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#fff}
+.fotos img{flex:0 0 100%;width:100%;scroll-snap-align:start;display:block;object-fit:contain;max-height:80vh}
+.dica{font-size:13px;color:#888;text-align:center;padding:4px}
+.info{padding:12px 14px;font-size:18px;line-height:1.45}.info b.nome{font-size:21px}.cod{color:#e91e63;font-weight:800}
+.valor{font-weight:800;color:#2e7d32;font-size:20px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 12px}
+.btns button{font-size:18px;padding:12px 14px;border-radius:10px;border:0;font-weight:700;flex:1}
+.ok{background:#43a047;color:#fff}.falta{background:#e53935;color:#fff}.edit{background:#eee;flex-basis:100%!important}
+.on{outline:4px solid #222}
+.extra{display:none;padding:0 12px 12px}.extra textarea,.extra input{width:100%;box-sizing:border-box;font-size:18px;padding:10px;border:1px solid #ccc;border-radius:8px}
+.fim{padding:12px;display:flex;flex-direction:column;gap:10px}.fim button{font-size:20px;padding:16px;border:0;border-radius:12px;font-weight:800}
+.wa{background:#25d366;color:#fff}.cp{background:#555;color:#fff}
+</style></head><body>
+<div class="top"><h1>📦 Fardo Duraveste</h1><p>Sexta 11/12 · total previsto: verificar quantidade</p></div>
+<div id="lista"></div>
+<div class="fim"><button class="wa" onclick="enviar()">Enviar lista pelo WhatsApp</button><button class="cp" onclick="copiar()">Copiar lista</button></div>
+<script>
+const PECAS=[
+{n:1,nome:"Camisa polo masculina",sub:"Poliamida com elastano",tam:"M, G e GG",cores:"verificar cores",total:null,fotos:["img/duraveste-11-12-polo-1.jpg","img/duraveste-11-12-polo-2.jpg","img/duraveste-11-12-polo-3.jpg"],valor:"59,90"},
+{n:2,nome:"Pijama americano masculino",sub:"Acompanha duas camisetas",tam:"M, G e GG",cores:"verificar cores",total:null,fotos:["img/duraveste-11-12-pijama-1.jpg","img/duraveste-11-12-pijama-2.jpg"],valor:"59,90"},
+{n:3,nome:"Bermuda tactel",sub:"Com cordão e bolsos com zíper · reposição",tam:"P ao GG",cores:"verificar cores",total:null,fotos:["img/duraveste-11-12-bermuda.jpg"],valor:"39,90"}
+];
+const st={};
+function faixa(p){return (p.total?("VEM "+p.total+" PEÇAS"):"VEM: verificar quantidade")+" – "+p.tam}
+document.getElementById('lista').innerHTML=PECAS.map(p=>`
+<div class="peca" id="p${p.n}">
+ <div class="faixa">${faixa(p)}</div>
+ <div class="fotos">${p.fotos.map(f=>`<img src="${f}?v=2012101" loading="lazy" alt="${p.nome}">`).join('')}</div>
+ ${p.fotos.length>1?`<div class="dica">⬅️ arraste pro lado: ${p.fotos.length} fotos ➡️</div>`:''}
+ <div class="info"><span class="cod">Código ${p.n}</span><br><b class="nome">${p.nome}</b>${p.sub?`<br>${p.sub}`:''}<br>📏 Tam: ${p.tam}<br>🎨 Cores: ${p.cores}<br><span class="valor">💵 Valor: $${p.valor}</span></div>
+ <div class="btns"><button class="ok" onclick="marca(${p.n},'ok',this)">OK · Catálogo</button><button class="falta" onclick="marca(${p.n},'faltou',this)">Faltou</button>
+ <button class="edit" onclick="abre(${p.n})">✏️ Edição detalhes</button></div>
+ <div class="extra" id="x${p.n}"><input id="q${p.n}" inputmode="numeric" placeholder="Quantas chegaram?"><br><br><textarea id="t${p.n}" rows="2" placeholder="Observação (cor, tamanho, defeito...)"></textarea></div>
+</div>`).join('');
+function marca(n,s,b){st[n]=s;b.parentNode.querySelectorAll('.ok,.falta').forEach(x=>x.classList.remove('on'));b.classList.add('on');if(s==='faltou')abre(n,true)}
+function abre(n,f){const e=document.getElementById('x'+n);e.style.display=(f||e.style.display!=='block')?'block':'none'}
+function lista(){let t="📦 Fardo Duraveste 11/12\n";PECAS.forEach(p=>{const q=document.getElementById('q'+p.n).value.trim(),o=document.getElementById('t'+p.n).value.trim();
+ t+=`\nCódigo ${p.n} – ${p.nome}: ${st[p.n]==='ok'?'✅ OK · Catálogo':st[p.n]==='faltou'?'❌ Faltou':'(não marcado)'}`+(q?` · chegaram ${q}`:'')+(o?` · ✏️ ${o}`:'')});return t}
+function enviar(){location.href='https://wa.me/?text='+encodeURIComponent(lista())}
+function copiar(){const t=lista();if(navigator.clipboard)navigator.clipboard.writeText(t).then(()=>alert('Lista copiada!'));else{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();alert('Lista copiada!')}}
+</script></body></html>
