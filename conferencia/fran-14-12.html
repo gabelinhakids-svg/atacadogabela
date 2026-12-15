@@ -70,7 +70,7 @@ button{font:inherit;font-weight:800;cursor:pointer;-webkit-tap-highlight-color:t
 </div>
 <script>
 var PECAS=[
- {"nome": "Regatinha com bojo", "sub": "Alça fina", "qtd": 60, "tam": "verificar tamanho", "valor": "", "fotos": ["img/fran-14-12-8.jpg", "img/fran-14-12-8c.jpg"], "cores": "amarela, vermelha, branca, rosa, verde, uva, marrom e preta"},
+ {"nome": "Regatinha com bojo", "sub": "Alça fina", "qtd": 60, "tam": "verificar tamanho", "valor":"29,90", "fotos": ["img/fran-14-12-8.jpg", "img/fran-14-12-8c.jpg"], "cores": "amarela, vermelha, branca, rosa, verde, uva, marrom e preta"},
  {"nome": "Blusinha com vazado e broche", "sub": "Gola redonda, recorte vazado e broche", "qtd": 20, "tam": "verificar tamanho", "valor": "29,90", "fotos": ["img/fran-14-12-1.jpg"], "cores": "preta, branca, bege e vermelha"},
  {"nome": "Blusinha gola alta com broche", "sub": "Broche prateado no ombro", "qtd": 20, "tam": "verificar tamanho", "valor": "29,90", "fotos": ["img/fran-14-12-2.jpg"], "cores": "preta, branca, bege e vermelha"},
  {"nome": "Blusinha decote quadrado com babado", "sub": "Babado na barra (peplum)", "qtd": 20, "tam": "verificar tamanho", "valor": "29,90", "fotos": ["img/fran-14-12-3.jpg"], "cores": "preta, branca, bege e vermelha"},
@@ -78,7 +78,7 @@ var PECAS=[
  {"nome": "Blusinha com botões dourados nos ombros", "sub": "Gola redonda", "qtd": 20, "tam": "verificar tamanho", "valor": "29,90", "fotos": ["img/fran-14-12-5.jpg"], "cores": "preta, branca, bege e vermelha"},
  {"nome": "Blusinha com broche na lateral", "sub": "Franzido na lateral com broche prateado", "qtd": 20, "tam": "verificar tamanho", "valor": "29,90", "fotos": ["img/fran-14-12-6.jpg"], "cores": "preta, branca, bege e vermelha"},
  {"nome": "Blusinha com brilho", "sub": "Canelada com pontos de brilho", "qtd": 30, "tam": "verificar tamanho", "valor": "29,90", "fotos": ["img/fran-14-12-9.jpg"], "cores": "verde, branca, vermelha, bege e preta"},
- {"nome": "Alcinha plus size", "sub": "Foto a caminho", "qtd": 30, "tam": "verificar tamanho", "valor": "", "fotos": [], "cores": "verificar cores"},
+ {"nome": "Alcinha plus size", "sub": "Foto a caminho", "qtd": 30, "tam": "verificar tamanho", "valor":"39,90 ?", "fotos": [], "cores": "verificar cores"},
  {"nome": "Short saia envelope com fivela", "sub": "Fivela dourada na cintura", "qtd": 15, "tam": "verificar tamanho", "valor": "39,90", "fotos": ["img/fran-14-12-7.jpg"], "cores": "azul, preto, rosa e verde"}
 ];
 var TOTAL=PECAS.reduce(function(t,p){return t+p.qtd},0);
@@ -116,7 +116,7 @@ PECAS.forEach(function(p,i){
  sim.onclick=function(){var s=ler(k);marca(k,!temOk(s),temF(s));pintar()};
  nao.onclick=function(){var s=ler(k);marca(k,temOk(s),!temF(s));pintar();if(temF(ler(k)))inp.focus()};
  inp.oninput=function(){gravar(k+'-n',inp.value);resumo()};
- a.querySelector('.valor').textContent=textoValor(num(p.valor));
+ a.querySelector('.valor').textContent=textoValor(num(p.valor)).replace(/ ou /,/\?/.test(p.valor||'')?' ? ou ':' ou ');
 var eb=a.querySelector('.edb'),ed2=a.querySelector('.edd'),ta=ed2.querySelector('textarea'),dk='det-fran-14-12-'+i;
  function pd(){var t=ler(dk)||'';eb.querySelector('small').textContent=t?t:'toque pra escrever o que mudar (nome, tamanho, cor...)'}
  eb.onclick=function(){ed2.classList.toggle('on');ta.value=ler(dk)||'';if(ed2.classList.contains('on'))ta.focus()};
